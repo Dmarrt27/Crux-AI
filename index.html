@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crux — Find the one workflow slowing your business down.</title>
+<meta name="description" content="AI automation for civil engineering firms and small operators. I find the one workflow quietly eating your week — then automate it." />
+<meta name="author" content="Dylan Martinez" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#FAFAF8" />
+<link rel="canonical" href="https://cruxconsulting.ai/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cruxconsulting.ai/" />
+<meta property="og:site_name" content="Crux" />
+<meta property="og:title" content="Crux — Find the one workflow slowing your business down." />
+<meta property="og:description" content="AI automation for civil engineering firms and small operators. I find the one workflow quietly eating your week — then automate it." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Crux — Find the one workflow slowing your business down." />
+<meta name="twitter:description" content="AI automation for civil engineering firms and small operators. I find the one workflow quietly eating your week — then automate it." />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='%23FAFAF8'/><line x1='4' y1='20' x2='36' y2='20' stroke='%230A0A0A' stroke-width='1.6'/><line x1='20' y1='4' x2='20' y2='36' stroke='%230A0A0A' stroke-width='1.6'/><circle cx='20' cy='20' r='9' stroke='%23FF4A3D' stroke-width='2.4' fill='none'/><circle cx='20' cy='20' r='3.6' fill='%23FF4A3D'/></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+<style>
+/* ============================================================
+   CRUX — Colors & Type Foundations
+   Brand locked May 17, 2026
+   Palette: bone / jet / signal / ash
+   Typography: Inter (sans) + JetBrains Mono (mono accents)
+   ============================================================ */
+:root {
+  /* ---------- Core palette ---------- */
+  --crux-bone:    #FAFAF8;
+  --crux-jet:     #0A0A0A;
+  --crux-signal:  #FF4A3D;
+  --crux-ash:     #E8E8E5;
+
+  /* ---------- Extended neutrals (derived from jet) ---------- */
+  --crux-jet-95: rgba(10, 10, 10, 0.95);
+  --crux-jet-80: rgba(10, 10, 10, 0.80);
+  --crux-jet-65: rgba(10, 10, 10, 0.65);
+  --crux-jet-50: rgba(10, 10, 10, 0.50);
+  --crux-jet-35: rgba(10, 10, 10, 0.35);
+  --crux-jet-15: rgba(10, 10, 10, 0.15);
+  --crux-jet-08: rgba(10, 10, 10, 0.08);
+
+  --crux-bone-80: rgba(250, 250, 248, 0.80);
+  --crux-bone-60: rgba(250, 250, 248, 0.60);
+
+  /* ---------- Signal tints (use sparingly) ---------- */
+  --crux-signal-12: rgba(255, 74, 61, 0.12);
+  --crux-signal-30: rgba(255, 74, 61, 0.30);
+
+  /* ---------- Surfaces ---------- */
+  --crux-bg:           var(--crux-bone);
+  --crux-bg-inverse:   var(--crux-jet);
+  --crux-surface:      #FFFFFF;
+  --crux-surface-soft: var(--crux-ash);
+  --crux-hairline:     var(--crux-jet-15);
+
+  /* ---------- Semantic foreground ---------- */
+  --crux-fg:        var(--crux-jet);
+  --crux-fg-2:      var(--crux-jet-65);
+  --crux-fg-3:      var(--crux-jet-50);
+  --crux-fg-mute:   var(--crux-jet-35);
+  --crux-fg-on-jet: var(--crux-bone);
+
+  --crux-accent:    var(--crux-signal);
+
+  /* ---------- Type families ---------- */
+  --crux-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    system-ui, sans-serif;
+  --crux-font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas,
+                    "Liberation Mono", monospace;
+
+  /* ---------- Type scale ---------- */
+  --crux-display-1: 96px;
+  --crux-display-2: 72px;
+  --crux-h1:        48px;
+  --crux-h2:        36px;
+  --crux-h3:        28px;
+  --crux-h4:        22px;
+  --crux-body-lg:   18px;
+  --crux-body:      15px;
+  --crux-body-sm:   14px;
+  --crux-caption:   13px;
+  --crux-micro:     11px;
+
+  /* ---------- Weights ---------- */
+  --crux-w-regular:  400;
+  --crux-w-medium:   500;
+  --crux-w-semi:     600;
+  --crux-w-bold:     700;
+
+  /* ---------- Letter-spacing ---------- */
+  --crux-track-tight:   -0.03em;
+  --crux-track-headline:-0.02em;
+  --crux-track-normal:   0;
+  --crux-track-mono:     0.10em;
+  --crux-track-wide:     0.16em;
+
+  /* ---------- Line-height ---------- */
+  --crux-lh-tight:  1.05;
+  --crux-lh-snug:   1.15;
+  --crux-lh-base:   1.5;
+  --crux-lh-loose:  1.65;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --crux-s-1:  4px;
+  --crux-s-2:  8px;
+  --crux-s-3:  12px;
+  --crux-s-4:  16px;
+  --crux-s-5:  20px;
+  --crux-s-6:  24px;
+  --crux-s-8:  32px;
+  --crux-s-10: 40px;
+  --crux-s-12: 48px;
+  --crux-s-16: 64px;
+  --crux-s-20: 80px;
+  --crux-s-24: 96px;
+  --crux-s-32: 128px;
+
+  /* ---------- Radii (used sparingly — Crux is hard-edged) ---------- */
+  --crux-r-0:    0px;
+  --crux-r-sm:   2px;
+  --crux-r-md:   4px;
+  --crux-r-lg:   8px;
+  --crux-r-full: 9999px;
+
+  /* ---------- Borders ---------- */
+  --crux-border-hair: 0.5px solid var(--crux-jet-15);
+  --crux-border:      1px solid var(--crux-jet-15);
+  --crux-border-strong: 1px solid var(--crux-jet);
+
+  /* ---------- Shadows (minimal — engineering-clean) ---------- */
+  --crux-shadow-0: none;
+  --crux-shadow-1: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --crux-shadow-2: 0 4px 16px rgba(10, 10, 10, 0.06);
+  --crux-shadow-3: 0 12px 32px rgba(10, 10, 10, 0.08);
+
+  /* ---------- Motion ---------- */
+  --crux-ease:        cubic-bezier(0.2, 0.0, 0.2, 1.0);
+  --crux-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --crux-dur-1:       120ms;
+  --crux-dur-2:       180ms;
+  --crux-dur-3:       260ms;
+
+  /* ---------- Layout ---------- */
+  --crux-container:   1200px;
+  --crux-container-narrow: 880px;
+  --crux-gutter:      32px;
+}
+
+/* ============================================================
+   Base reset & body
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--crux-bg);
+  color: var(--crux-fg);
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-body);
+  line-height: var(--crux-lh-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   Semantic type
+   ============================================================ */
+.crux-display {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-display-1);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-tight);
+  line-height: var(--crux-lh-tight);
+}
+
+.crux-h1, h1 {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-h1);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-headline);
+  line-height: var(--crux-lh-snug);
+  margin: 0;
+}
+
+.crux-h2, h2 {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-h2);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-headline);
+  line-height: var(--crux-lh-snug);
+  margin: 0;
+}
+
+.crux-h3, h3 {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-h3);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-headline);
+  line-height: var(--crux-lh-snug);
+  margin: 0;
+}
+
+.crux-h4, h4 {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-h4);
+  font-weight: var(--crux-w-medium);
+  line-height: var(--crux-lh-snug);
+  margin: 0;
+}
+
+.crux-body, p {
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-body);
+  font-weight: var(--crux-w-regular);
+  line-height: var(--crux-lh-loose);
+  color: var(--crux-fg-2);
+  margin: 0;
+}
+
+.crux-body-lg {
+  font-size: var(--crux-body-lg);
+  line-height: var(--crux-lh-loose);
+  color: var(--crux-fg-2);
+}
+
+.crux-caption {
+  font-size: var(--crux-caption);
+  color: var(--crux-fg-3);
+  line-height: var(--crux-lh-base);
+}
+
+.crux-label, .crux-label-mono {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-mono);
+  text-transform: lowercase;
+  color: var(--crux-signal);
+}
+
+.crux-label-mute {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-fg-3);
+}
+
+.crux-mono { font-family: var(--crux-font-mono); }
+.crux-sans { font-family: var(--crux-font-sans); }
+
+.crux-wordmark {
+  font-family: var(--crux-font-sans);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.05em;
+}
+
+::selection {
+  background: var(--crux-jet);
+  color: var(--crux-bone);
+}
+
+/* ============================================================
+   Crux marketing site styles
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--crux-container);
+  margin: 0 auto;
+  padding: 0 var(--crux-gutter);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--crux-container-narrow);
+  margin: 0 auto;
+  padding: 0 var(--crux-gutter);
+}
+
+/* Header / Nav --------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 250, 248, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--crux-jet-15);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--crux-s-3);
+  text-decoration: none;
+  color: var(--crux-fg);
+}
+
+.site-logo__wordmark {
+  font-family: var(--crux-font-sans);
+  font-size: 22px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.site-logo__mark { width: 22px; height: 22px; display: block; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--crux-s-8);
+}
+
+.site-nav__link {
+  font-size: var(--crux-body-sm);
+  color: var(--crux-fg-2);
+  text-decoration: none;
+  font-weight: var(--crux-w-medium);
+  transition: color var(--crux-dur-1) var(--crux-ease);
+}
+.site-nav__link:hover { color: var(--crux-fg); }
+
+/* Buttons -------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crux-s-2);
+  padding: 12px 22px;
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-body-sm);
+  font-weight: var(--crux-w-medium);
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--crux-r-0);
+  transition: background var(--crux-dur-2) var(--crux-ease),
+              color var(--crux-dur-2) var(--crux-ease),
+              transform var(--crux-dur-1) var(--crux-ease);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--crux-jet);
+  color: var(--crux-bone);
+}
+.btn--primary:hover { background: #1f1f1f; }
+.btn--primary:active { transform: translateY(1px); }
+.btn--primary .btn__arrow { color: var(--crux-signal); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--crux-fg);
+  border: 1px solid var(--crux-jet-15);
+}
+.btn--secondary:hover { border-color: var(--crux-jet); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--crux-fg);
+  padding: 12px 0;
+}
+.btn--ghost .btn__arrow { color: var(--crux-signal); }
+.btn--ghost:hover .btn__arrow { transform: translateX(4px); }
+
+.btn__arrow { transition: transform var(--crux-dur-2) var(--crux-ease); }
+
+/* Sections ------------------------------------------------- */
+.section {
+  padding: var(--crux-s-24) 0;
+  border-top: 0.5px solid var(--crux-jet-15);
+}
+.section--first { border-top: none; }
+.section--dark {
+  background: var(--crux-jet);
+  color: var(--crux-fg-on-jet);
+  border-top: none;
+}
+.section--dark .crux-body,
+.section--dark p { color: var(--crux-bone-80); }
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crux-s-8);
+  margin-bottom: var(--crux-s-12);
+  border-bottom: 0.5px solid var(--crux-jet-15);
+  padding-bottom: var(--crux-s-6);
+}
+.section--dark .section__head { border-bottom-color: rgba(250,250,248,0.18); }
+
+.section__label {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-signal);
+  text-transform: lowercase;
+}
+
+.section__index {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-fg-3);
+  letter-spacing: var(--crux-track-mono);
+  white-space: nowrap;
+}
+.section--dark .section__index { color: var(--crux-bone-60); }
+
+/* Hero ----------------------------------------------------- */
+.hero {
+  padding: var(--crux-s-24) 0 var(--crux-s-20);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--crux-s-16);
+  align-items: end;
+}
+
+.hero__label {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-signal);
+  margin-bottom: var(--crux-s-5);
+}
+
+.hero__title {
+  font-family: var(--crux-font-sans);
+  font-size: 76px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0 0 var(--crux-s-8);
+  color: var(--crux-fg);
+}
+.hero__title em {
+  font-style: normal;
+  color: var(--crux-signal);
+}
+
+.hero__sub {
+  font-size: var(--crux-body-lg);
+  line-height: 1.55;
+  color: var(--crux-fg-2);
+  max-width: 540px;
+  margin: 0 0 var(--crux-s-8);
+}
+
+.hero__cta { display: flex; gap: var(--crux-s-3); }
+
+.hero__meta {
+  border-left: 1px solid var(--crux-jet-15);
+  padding-left: var(--crux-s-6);
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  line-height: 1.7;
+  color: var(--crux-fg-2);
+}
+.hero__meta .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--crux-jet-08);
+}
+.hero__meta .row:last-child { border-bottom: none; }
+.hero__meta .k { color: var(--crux-fg-3); }
+.hero__meta .v { color: var(--crux-fg); }
+
+.hero__crosshair {
+  position: absolute;
+  top: 50%;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  transform: translateY(-50%);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* Marquee strip of credentials */
+.credstrip {
+  display: flex;
+  gap: var(--crux-s-12);
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--crux-s-5) 0;
+  border-top: 0.5px solid var(--crux-jet-15);
+  border-bottom: 0.5px solid var(--crux-jet-15);
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-fg-3);
+  text-transform: uppercase;
+}
+.credstrip .dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--crux-signal);
+  display: inline-block;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* Services / Offering ladder ------------------------------ */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 0.5px solid var(--crux-jet-15);
+  border-left: 0.5px solid var(--crux-jet-15);
+}
+
+.service {
+  padding: var(--crux-s-8) var(--crux-s-6);
+  border-right: 0.5px solid var(--crux-jet-15);
+  border-bottom: 0.5px solid var(--crux-jet-15);
+  background: var(--crux-bg);
+  position: relative;
+  transition: background var(--crux-dur-2) var(--crux-ease);
+  cursor: pointer;
+}
+.service:hover { background: #FFFFFF; }
+.service:hover .service__arrow { transform: translate(2px,-2px); color: var(--crux-signal); }
+
+.service__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--crux-s-5);
+}
+.service__num {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-fg-3);
+  letter-spacing: var(--crux-track-mono);
+}
+.service__arrow {
+  font-family: var(--crux-font-mono);
+  font-size: 16px;
+  color: var(--crux-fg-3);
+  transition: transform var(--crux-dur-2) var(--crux-ease),
+              color var(--crux-dur-2) var(--crux-ease);
+}
+.service__name {
+  font-family: var(--crux-font-sans);
+  font-size: 24px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--crux-s-2);
+}
+.service__price {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-body);
+  color: var(--crux-signal);
+  margin-bottom: var(--crux-s-5);
+}
+.service__desc {
+  font-size: var(--crux-body-sm);
+  color: var(--crux-fg-2);
+  line-height: 1.6;
+  margin-bottom: var(--crux-s-5);
+}
+.service__list {
+  list-style: none;
+  padding: 0; margin: 0;
+  font-size: var(--crux-caption);
+  color: var(--crux-fg-2);
+}
+.service__list li {
+  padding: 6px 0;
+  padding-left: 16px;
+  position: relative;
+  border-bottom: 0.5px solid var(--crux-jet-08);
+}
+.service__list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--crux-signal);
+  font-family: var(--crux-font-mono);
+}
+.service__list li:last-child { border-bottom: none; }
+
+/* Work / Case study ---------------------------------------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--crux-s-6);
+}
+
+.work-card {
+  background: var(--crux-surface);
+  border: 0.5px solid var(--crux-jet-15);
+  padding: 0;
+  cursor: pointer;
+  transition: border-color var(--crux-dur-2) var(--crux-ease),
+              transform var(--crux-dur-2) var(--crux-ease);
+  display: flex;
+  flex-direction: column;
+}
+.work-card:hover {
+  border-color: var(--crux-jet);
+}
+.work-card__viz {
+  background: var(--crux-jet);
+  color: var(--crux-bone);
+  padding: var(--crux-s-6);
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.work-card__body { padding: var(--crux-s-6); }
+.work-card__tag {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-signal);
+  margin-bottom: var(--crux-s-3);
+}
+.work-card__title {
+  font-family: var(--crux-font-sans);
+  font-size: 22px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--crux-s-2);
+}
+.work-card__desc {
+  font-size: var(--crux-body-sm);
+  color: var(--crux-fg-2);
+  line-height: 1.55;
+}
+.work-card__meta {
+  display: flex;
+  gap: var(--crux-s-5);
+  margin-top: var(--crux-s-5);
+  padding-top: var(--crux-s-5);
+  border-top: 0.5px solid var(--crux-jet-08);
+}
+.work-card__meta .k {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-fg-3);
+  letter-spacing: var(--crux-track-mono);
+  display: block;
+  margin-bottom: 4px;
+}
+.work-card__meta .v {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  color: var(--crux-fg);
+}
+
+/* Reviews ------------------------------------------------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--crux-s-6);
+}
+
+.review {
+  background: var(--crux-surface);
+  border: 0.5px solid var(--crux-jet-15);
+  padding: var(--crux-s-8) var(--crux-s-6);
+  display: flex;
+  flex-direction: column;
+}
+.review__quote {
+  font-family: var(--crux-font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--crux-fg);
+  margin-bottom: var(--crux-s-6);
+  flex: 1;
+}
+.review__quote::before {
+  content: "//";
+  display: block;
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-signal);
+  letter-spacing: var(--crux-track-mono);
+  margin-bottom: var(--crux-s-3);
+}
+.review__attr {
+  border-top: 0.5px solid var(--crux-jet-15);
+  padding-top: var(--crux-s-5);
+}
+.review__name {
+  font-size: var(--crux-body-sm);
+  font-weight: var(--crux-w-medium);
+  color: var(--crux-fg);
+}
+.review__role {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-fg-3);
+  letter-spacing: var(--crux-track-mono);
+  margin-top: 4px;
+}
+
+/* About / founder ---------------------------------------- */
+.founder {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--crux-s-12);
+  align-items: start;
+}
+
+.founder__card {
+  background: var(--crux-jet);
+  color: var(--crux-bone);
+  padding: var(--crux-s-8);
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.founder__card .crosshair-bg {
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.founder__name {
+  font-family: var(--crux-font-sans);
+  font-size: 32px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.02em;
+  position: relative; z-index: 1;
+}
+.founder__title {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  color: var(--crux-signal);
+  letter-spacing: var(--crux-track-mono);
+  margin-top: var(--crux-s-2);
+  position: relative; z-index: 1;
+}
+.founder__creds {
+  list-style: none; padding: 0; margin: 0;
+  position: relative; z-index: 1;
+}
+.founder__creds li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--crux-s-4);
+  padding: 12px 0;
+  border-bottom: 0.5px solid rgba(250,250,248,0.18);
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  letter-spacing: var(--crux-track-mono);
+}
+.founder__creds li:last-child { border-bottom: none; }
+.founder__creds .k { color: var(--crux-bone-60); white-space: nowrap; }
+.founder__creds .v { color: var(--crux-bone); text-align: right; }
+
+.founder__body p {
+  font-size: var(--crux-body-lg);
+  line-height: 1.65;
+  color: var(--crux-fg-2);
+  margin-bottom: var(--crux-s-5);
+}
+.founder__body p:first-child {
+  color: var(--crux-fg);
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* CTA banner --------------------------------------------- */
+.cta-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--crux-s-8);
+  padding: var(--crux-s-12) 0;
+}
+.cta-banner__title {
+  font-size: 44px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.cta-banner__title em {
+  font-style: normal;
+  color: var(--crux-signal);
+}
+
+/* Footer ------------------------------------------------- */
+.site-footer {
+  background: var(--crux-jet);
+  color: var(--crux-bone);
+  padding: var(--crux-s-16) 0 var(--crux-s-8);
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--crux-s-12);
+  margin-bottom: var(--crux-s-12);
+}
+.site-footer__brand .site-logo__wordmark { color: var(--crux-bone); font-size: 28px; }
+.site-footer__tag {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-caption);
+  color: var(--crux-signal);
+  letter-spacing: var(--crux-track-mono);
+  margin-top: var(--crux-s-3);
+}
+.site-footer__col h5 {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  font-weight: var(--crux-w-medium);
+  color: var(--crux-bone-60);
+  letter-spacing: var(--crux-track-mono);
+  text-transform: lowercase;
+  margin: 0 0 var(--crux-s-4);
+}
+.site-footer__col a {
+  display: block;
+  color: var(--crux-bone);
+  text-decoration: none;
+  font-size: var(--crux-body-sm);
+  padding: 6px 0;
+}
+.site-footer__col a:hover { color: var(--crux-signal); }
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--crux-s-5);
+  border-top: 0.5px solid rgba(250,250,248,0.18);
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  letter-spacing: var(--crux-track-mono);
+  color: var(--crux-bone-60);
+}
+
+/* Tally Sheet utility (engineering motif) --------------- */
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--crux-jet-15);
+  border-bottom: 0.5px solid var(--crux-jet-15);
+}
+.tally__item {
+  padding: var(--crux-s-6);
+  border-right: 0.5px solid var(--crux-jet-15);
+}
+.tally__item:last-child { border-right: none; }
+.tally__value {
+  font-family: var(--crux-font-sans);
+  font-size: 44px;
+  font-weight: var(--crux-w-medium);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: var(--crux-s-2);
+}
+.tally__value em { font-style: normal; color: var(--crux-signal); font-family: var(--crux-font-mono); font-size: 28px; }
+.tally__label {
+  font-family: var(--crux-font-mono);
+  font-size: var(--crux-micro);
+  color: var(--crux-fg-3);
+  letter-spacing: var(--crux-track-mono);
+}
+
+/* Form ---------------------------------------------------- */
+.form-row { display: flex; gap: var(--crux-s-3); margin-top: var(--crux-s-5); }
+.input {
+  flex: 1;
+  font-family: var(--crux-font-sans);
+  font-size: var(--crux-body-sm);
+  padding: 12px 14px;
+  background: var(--crux-bone);
+  border: 1px solid var(--crux-jet-15);
+  color: var(--crux-fg);
+  outline: none;
+  transition: border-color var(--crux-dur-1) var(--crux-ease);
+}
+.input:focus { border-color: var(--crux-jet); }
+.input::placeholder { color: var(--crux-fg-mute); }
+
+/* Utility ------------------------------------------------- */
+.signal { color: var(--crux-signal); }
+.muted { color: var(--crux-fg-3); }
+
+/* ============================================================
+   Production additions — accessibility, layout helpers,
+   and responsive rules (not part of the source design system)
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html { scroll-behavior: smooth; }
+#services, #work, #reviews, #founder, #contact { scroll-margin-top: 88px; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--crux-signal);
+  outline-offset: 2px;
+}
+
+.work-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--crux-s-6);
+  align-items: start;
+}
+.work-aside {
+  padding-top: 8px;
+  border-left: 0.5px solid var(--crux-jet-15);
+  padding-left: var(--crux-s-6);
+}
+
+.review--featured {
+  background: transparent;
+  border: 0.5px solid rgba(250,250,248,0.18);
+  padding: 48px 56px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.review-fr-label {
+  font-family: var(--crux-font-mono);
+  font-size: 11px;
+  color: var(--crux-signal);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+.review-fr-quote {
+  color: var(--crux-bone);
+  font-family: var(--crux-font-sans);
+  font-size: 24px;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  margin: 0 0 32px;
+  font-weight: 400;
+}
+.review-fr-attr {
+  border-top: 0.5px solid rgba(250,250,248,0.18);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--crux-s-4);
+}
+
+.cta-banner__aside { text-align: right; }
+
+/* Responsive ------------------------------------------------ */
+@media (max-width: 1024px) {
+  .hero__title { font-size: 60px; }
+}
+
+@media (max-width: 880px) {
+  :root { --crux-gutter: 22px; }
+  .section { padding: 60px 0; }
+  .hero { padding: 56px 0 48px; }
+  .site-nav { gap: var(--crux-s-4); }
+  .site-nav__link { display: none; }
+  .hero__grid { grid-template-columns: 1fr; gap: 36px; align-items: start; }
+  .hero__title { font-size: 44px; }
+  .hero__title br { display: none; }
+  .hero__crosshair { display: none; }
+  .hero__meta {
+    border-left: none;
+    border-top: 0.5px solid var(--crux-jet-15);
+    padding-left: 0;
+    padding-top: var(--crux-s-5);
+  }
+  h2, .crux-h2 { font-size: 28px; }
+  h2 br { display: none; }
+  .services { grid-template-columns: 1fr; }
+  .work-layout { grid-template-columns: 1fr; }
+  .work-aside {
+    border-left: none;
+    padding-left: 0;
+    border-top: 0.5px solid var(--crux-jet-15);
+    padding-top: var(--crux-s-6);
+  }
+  .reviews { grid-template-columns: 1fr; }
+  .review--featured { padding: 32px 24px; }
+  .review-fr-quote { font-size: 20px; }
+  .founder { grid-template-columns: 1fr; gap: var(--crux-s-8); }
+  .cta-banner { grid-template-columns: 1fr; gap: var(--crux-s-6); }
+  .cta-banner__title { font-size: 32px; }
+  .cta-banner__title br { display: none; }
+  .cta-banner__aside { display: none; }
+  .tally { grid-template-columns: 1fr 1fr; }
+  .tally__item:nth-child(2n) { border-right: none; }
+  .tally__item:nth-child(-n+2) { border-bottom: 0.5px solid var(--crux-jet-15); }
+  .site-footer__grid { grid-template-columns: 1fr 1fr; gap: var(--crux-s-8); }
+  .site-footer__bottom { flex-direction: column; gap: var(--crux-s-2); }
+}
+
+@media (max-width: 520px) {
+  .hero__title { font-size: 36px; }
+  .cta-banner__title { font-size: 28px; }
+  .hero__cta { flex-direction: column; align-items: stretch; }
+  .hero__cta .btn { justify-content: center; }
+  .review-fr-attr { flex-direction: column; align-items: flex-start; gap: var(--crux-s-3); }
+  .form-row { flex-direction: column; }
+  .form-row .btn { justify-content: center; }
+  .site-footer__grid { grid-template-columns: 1fr; }
+  .work-card__viz { padding: var(--crux-s-5); }
+  .work-card__meta { flex-direction: column; gap: var(--crux-s-4); }
+  .credstrip { gap: var(--crux-s-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="#" class="site-logo" aria-label="Crux — back to top">
+      <svg class="site-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <line x1="4" y1="20" x2="36" y2="20" stroke="#0A0A0A" stroke-width="0.5"/>
+        <line x1="20" y1="4" x2="20" y2="36" stroke="#0A0A0A" stroke-width="0.5"/>
+        <circle cx="20" cy="20" r="9" stroke="#FF4A3D" stroke-width="1" fill="none"/>
+        <circle cx="20" cy="20" r="2.5" fill="#FF4A3D"/>
+      </svg>
+      <span class="site-logo__wordmark">CRUX</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#services" class="site-nav__link">Services</a>
+      <a href="#work" class="site-nav__link">Work</a>
+      <a href="#reviews" class="site-nav__link">Reviews</a>
+      <a href="#founder" class="site-nav__link">Founder</a>
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0aJU0hI-znQwTHeI-ugFVcAHBfIYwQRwBELqQd3jPVaCGKc0ezzjfnpuR6CPv8TwdWD_nLY_ZF"
+         target="_blank" rel="noopener" class="btn btn--primary" style="padding: 9px 18px">
+        Book a call <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <svg class="hero__crosshair" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <line x1="0" y1="200" x2="400" y2="200" stroke="#0A0A0A" stroke-width="0.5"/>
+        <line x1="200" y1="0" x2="200" y2="400" stroke="#0A0A0A" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="120" stroke="#FF4A3D" stroke-width="1" fill="none"/>
+        <circle cx="200" cy="200" r="60" stroke="#0A0A0A" stroke-width="0.5" fill="none"/>
+        <circle cx="200" cy="200" r="180" stroke="#0A0A0A" stroke-width="0.5" fill="none"/>
+        <circle cx="200" cy="200" r="8" fill="#FF4A3D"/>
+      </svg>
+      <div class="hero__grid">
+        <div>
+          <div class="hero__label">// crux_ai_llc · est. 2026</div>
+          <h1 class="hero__title">
+            Find the one<br/>
+            workflow slowing<br/>
+            your business <em>down.</em>
+          </h1>
+          <p class="hero__sub">
+            No frameworks. No buzzwords. We identify the single most painful repetitive task
+            in your operation — then automate it. Built by an engineer who actually ships.
+          </p>
+          <div class="hero__cta">
+            <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0aJU0hI-znQwTHeI-ugFVcAHBfIYwQRwBELqQd3jPVaCGKc0ezzjfnpuR6CPv8TwdWD_nLY_ZF"
+               target="_blank" rel="noopener" class="btn btn--primary">
+              Book a 15-minute call <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#work" class="btn btn--secondary">See the work</a>
+          </div>
+        </div>
+        <div class="hero__meta">
+          <div class="row"><span class="k">// founder</span><span class="v">Dylan Martinez</span></div>
+          <div class="row"><span class="k">// credentials</span><span class="v">USAFA · BS CE · EIT</span></div>
+          <div class="row"><span class="k">// based</span><span class="v">Florida, US</span></div>
+          <div class="row"><span class="k">// niche</span><span class="v">AEC + small biz</span></div>
+          <div class="row"><span class="k">// stack</span><span class="v">Claude · n8n · MCP</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="credstrip">
+      <span><span class="dot" aria-hidden="true"></span>U.S. Air Force Academy graduate</span>
+      <span><span class="dot" aria-hidden="true"></span>BS Civil Engineering</span>
+      <span><span class="dot" aria-hidden="true"></span>EIT · Passed F.E. Exam</span>
+      <span><span class="dot" aria-hidden="true"></span>Florida LLC · Est. 2026</span>
+      <span><span class="dot" aria-hidden="true"></span>API costs stay with client. Always.</span>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__label">// services</div>
+          <h2 class="crux-h2" style="margin-top: 12px">Three ways to start.</h2>
+        </div>
+        <span class="section__index">001 / 005</span>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="service__head">
+            <span class="service__num">// 01</span>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="service__name">AI Quick Start</div>
+          <div class="service__price">$200 · 60 min</div>
+          <p class="service__desc">One-on-one walkthrough of Claude and ChatGPT, tuned to your job. You leave with three prompts you'll actually open tomorrow morning.</p>
+          <ul class="service__list">
+            <li>1 session, 60 minutes</li>
+            <li>3 working prompts</li>
+            <li>Recording + cheat sheet</li>
+          </ul>
+        </article>
+        <article class="service">
+          <div class="service__head">
+            <span class="service__num">// 02</span>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="service__name">Workflow Foundations</div>
+          <div class="service__price">$700 · 4 weeks</div>
+          <p class="service__desc">Four sessions, four weeks. We pick the two or three things eating your week and stand up real automations you own.</p>
+          <ul class="service__list">
+            <li>4 sessions over 4 weeks</li>
+            <li>2–3 live automations</li>
+            <li>Loom recap each week</li>
+          </ul>
+        </article>
+        <article class="service">
+          <div class="service__head">
+            <span class="service__num">// 03</span>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="service__name">Built &amp; Operated</div>
+          <div class="service__price">Custom · monthly</div>
+          <p class="service__desc">We find the crux in your operation, I build the software, and I run it for you. You pay a flat monthly fee — no API markup, no hourly surprises.</p>
+          <ul class="service__list">
+            <li>Custom software, your spec</li>
+            <li>I host &amp; operate it</li>
+            <li>Flat monthly · cancel anytime</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__label">// selected work</div>
+          <h2 class="crux-h2" style="margin-top: 12px">Shipped, in production.</h2>
+        </div>
+        <span class="section__index">002 / 005</span>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-card__viz">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <span style="font-family:var(--crux-font-mono);font-size:11px;color:#FF4A3D;letter-spacing:0.1em">// takeoff.run</span>
+              <span style="font-family:var(--crux-font-mono);font-size:11px;color:rgba(250,250,248,0.6)">v0.4 · beta</span>
+            </div>
+            <div>
+              <div style="display:grid;grid-template-columns:1.4fr auto auto auto;column-gap:18px;margin-bottom:4px;font-family:var(--crux-font-mono);font-size:13px">
+                <div style="padding:6px 0;color:rgba(250,250,248,0.55);font-size:11px;letter-spacing:0.1em">line item</div>
+                <div style="padding:6px 0;color:rgba(250,250,248,0.55);text-align:right;font-size:11px;letter-spacing:0.1em">qty</div>
+                <div style="padding:6px 0;color:rgba(250,250,248,0.55);text-align:right;font-size:11px;letter-spacing:0.1em">unit</div>
+                <div style="padding:6px 0;color:rgba(250,250,248,0.55);text-align:right;font-size:11px;letter-spacing:0.1em">conf.</div>
+
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.18);font-weight:500">slab on grade</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.18);text-align:right;font-weight:500">147.2</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.18);text-align:right;color:rgba(250,250,248,0.7);font-weight:500">CY</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.18);text-align:right;color:#FF4A3D;font-weight:600">0.94</div>
+
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);font-weight:500">grade beams</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;font-weight:500">38.7</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;color:rgba(250,250,248,0.7);font-weight:500">CY</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;color:#FF4A3D;font-weight:600">0.88</div>
+
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);font-weight:500">footings</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;font-weight:500">62.4</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;color:rgba(250,250,248,0.7);font-weight:500">CY</div>
+                <div style="padding:7px 0;border-top:0.5px solid rgba(250,250,248,0.12);text-align:right;color:#FF4A3D;font-weight:600">0.91</div>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__tag">// flagship · in beta</div>
+            <h3 class="work-card__title">Concrete Quantity Takeoff</h3>
+            <p class="work-card__desc">A web app for civil contractors. Drop in a stack of construction drawings (PDF) and get an itemized concrete takeoff in under a minute — with a confidence score on every line so the estimator knows exactly where to look.</p>
+            <div class="work-card__meta">
+              <div><span class="k">// client</span><span class="v">Martinez Western Constructors</span></div>
+              <div><span class="k">// stack</span><span class="v">Claude · Python · Render</span></div>
+              <div><span class="k">// outcome</span><span class="v">2h → 60s per drawing</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" style="cursor:pointer" onclick="window.open('pe-exam-prep.html','_blank')">
+          <div class="work-card__viz" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <span style="font-family:var(--crux-font-mono);font-size:11px;color:#38bdf8;letter-spacing:0.1em">// pe.civil.construction</span>
+              <span style="font-family:var(--crux-font-mono);font-size:11px;color:rgba(250,250,248,0.4)">cbt · sept 2026</span>
+            </div>
+            <div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+                <div style="background:rgba(56,189,248,0.1);border:0.5px solid rgba(56,189,248,0.3);border-radius:4px;padding:10px">
+                  <div style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.5);letter-spacing:0.08em;margin-bottom:4px">days left</div>
+                  <div style="font-size:22px;font-weight:700;color:#22d3ee;line-height:1">98</div>
+                </div>
+                <div style="background:rgba(250,250,248,0.06);border:0.5px solid rgba(250,250,248,0.12);border-radius:4px;padding:10px">
+                  <div style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.5);letter-spacing:0.08em;margin-bottom:4px">KAs tracked</div>
+                  <div style="font-size:22px;font-weight:700;color:rgba(250,250,248,0.9);line-height:1">11</div>
+                </div>
+                <div style="background:rgba(74,222,128,0.08);border:0.5px solid rgba(74,222,128,0.3);border-radius:4px;padding:10px">
+                  <div style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.5);letter-spacing:0.08em;margin-bottom:4px">progress</div>
+                  <div style="font-size:22px;font-weight:700;color:#4ade80;line-height:1">27%</div>
+                </div>
+              </div>
+              <div style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.35);letter-spacing:0.08em;margin-bottom:7px">exam weight by knowledge area</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center">
+                  <span style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.45)">support of loads</span>
+                  <div style="height:5px;background:rgba(250,250,248,0.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:68%;background:linear-gradient(90deg,#38bdf8,#22d3ee)"></div></div>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center">
+                  <span style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.45)">constr. ops</span>
+                  <div style="height:5px;background:rgba(250,250,248,0.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:60%;background:linear-gradient(90deg,#38bdf8,#22d3ee)"></div></div>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center">
+                  <span style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.45)">structural mech.</span>
+                  <div style="height:5px;background:rgba(250,250,248,0.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:51%;background:linear-gradient(90deg,#38bdf8,#22d3ee)"></div></div>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center">
+                  <span style="font-family:var(--crux-font-mono);font-size:10px;color:rgba(250,250,248,0.45)">project planning</span>
+                  <div style="height:5px;background:rgba(250,250,248,0.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:46%;background:linear-gradient(90deg,#38bdf8,#22d3ee)"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__tag">// tools · education</div>
+            <h3 class="work-card__title">PE Civil Exam Prep Dashboard</h3>
+            <p class="work-card__desc">A full-featured study dashboard for the PE Civil: Construction CBT. Tracks all 11 NCEES knowledge areas, generates a 15-week calendar from your exam date, and saves milestone progress in the browser — no account required.</p>
+            <div class="work-card__meta">
+              <div><span class="k">// scope</span><span class="v">11 KAs · 80 questions</span></div>
+              <div><span class="k">// stack</span><span class="v">HTML · JS · NCEES specs</span></div>
+              <div><span class="k">// outcome</span><span class="v">One tab to run exam prep</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:var(--crux-s-8);padding-top:var(--crux-s-6);border-top:0.5px solid var(--crux-jet-15);display:flex;align-items:baseline;justify-content:space-between;gap:var(--crux-s-8);flex-wrap:wrap">
+        <div style="max-width:680px">
+          <div class="crux-label" style="margin-bottom:14px">// why this matters</div>
+          <p style="font-size:17px;line-height:1.55;color:var(--crux-fg);letter-spacing:-0.005em;margin:0 0 10px">
+            Real, deployed tools beat slide decks. The takeoff app and the exam dashboard
+            are both in production — one saving hours per bid, one tracking a path to licensure.
+          </p>
+          <p style="font-size:14px;line-height:1.6;color:var(--crux-fg-2);margin:0">
+            If you have a workflow that's rules-based, repeatable, and eating hours — it's a
+            strong candidate for the next build.
+          </p>
+        </div>
+        <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0aJU0hI-znQwTHeI-ugFVcAHBfIYwQRwBELqQd3jPVaCGKc0ezzjfnpuR6CPv8TwdWD_nLY_ZF"
+           target="_blank" rel="noopener" class="btn btn--ghost" style="padding:0;white-space:nowrap">
+          Bring me your workflow <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="reviews">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__label">// what clients say</div>
+          <h2 class="crux-h2" style="margin-top: 12px; color: var(--crux-bone)">
+            Direct from the firms <br/>using the work.
+          </h2>
+        </div>
+        <span class="section__index">003 / 005</span>
+      </div>
+
+      <blockquote class="review review--featured">
+        <div class="review-fr-label">// re: concrete quantity takeoff</div>
+        <p class="review-fr-quote">
+          "Dylan didn't sell us a framework. He sat with our estimators, watched how we actually pull concrete quantities off a drawing set, then built the tool around how we already work. What used to be a two-hour task per drawing now takes under a minute, and the confidence scoring tells us exactly where a human still needs to check the math. It's the first piece of AI software in our shop that we trust on a live bid."
+        </p>
+        <div class="review-fr-attr">
+          <div>
+            <div style="color:var(--crux-bone);font-size:15px;font-weight:500;letter-spacing:-0.005em">Martinez Western Constructors Inc.</div>
+            <div style="font-family:var(--crux-font-mono);font-size:11px;color:rgba(250,250,248,0.55);letter-spacing:0.1em;margin-top:6px">Civil contractor · United States</div>
+          </div>
+          <div style="font-family:var(--crux-font-mono);font-size:11px;color:rgba(250,250,248,0.45);letter-spacing:0.1em">// featured client · 01</div>
+        </div>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="founder">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__label">// the founder</div>
+          <h2 class="crux-h2" style="margin-top: 12px">Hi, I'm Dylan.</h2>
+        </div>
+        <span class="section__index">004 / 005</span>
+      </div>
+
+      <div class="founder">
+        <div class="founder__card">
+          <svg class="crosshair-bg" viewBox="0 0 280 280" fill="none" aria-hidden="true">
+            <line x1="0" y1="140" x2="280" y2="140" stroke="#FAFAF8" stroke-width="0.5"/>
+            <line x1="140" y1="0" x2="140" y2="280" stroke="#FAFAF8" stroke-width="0.5"/>
+            <circle cx="140" cy="140" r="80" stroke="#FF4A3D" stroke-width="1" fill="none"/>
+            <circle cx="140" cy="140" r="6" fill="#FF4A3D"/>
+          </svg>
+          <div>
+            <div class="founder__name">Dylan Martinez</div>
+            <div class="founder__title">// founder · engineer · operator</div>
+          </div>
+          <ul class="founder__creds">
+            <li><span class="k">background</span><span class="v">U.S. Air Force Academy</span></li>
+            <li><span class="k">trained as</span><span class="v">Civil Engineer · EIT</span></li>
+            <li><span class="k">based</span><span class="v">United States</span></li>
+          </ul>
+        </div>
+
+        <div class="founder__body">
+          <p>
+            I'm a civil engineer who learned to ship software. Crux is the company
+            I wish my old firms could've hired — someone who'd actually sit at the
+            desk with the team for a day before recommending anything.
+          </p>
+          <p>
+            I went to the Air Force Academy, came out with a civil engineering
+            degree, passed the F.E. exam, and registered as an EIT. Then I taught
+            myself to build production AI tools because the construction industry
+            was drowning in repetitive paperwork and nobody was doing anything
+            useful about it.
+          </p>
+          <p>
+            I don't run a slide-deck company. I'd rather watch how your business
+            actually works, find the single task that's quietly costing the most
+            hours, and either teach you to handle it yourself or build the software
+            and run it for you. Whichever makes more sense for where you are.
+          </p>
+          <p>
+            If that sounds like a conversation worth having, book fifteen minutes.
+            No pitch — I'll ask three questions and listen.
+          </p>
+        </div>
+      </div>
+
+      <div class="tally" style="margin-top: var(--crux-s-12)">
+        <div class="tally__item">
+          <div class="tally__value">1</div>
+          <div class="tally__label">// flagship product shipped</div>
+        </div>
+        <div class="tally__item">
+          <div class="tally__value">2<span style="font-family:var(--crux-font-mono);font-size:22px;color:#FF4A3D;margin-left:6px">h → 60s</span></div>
+          <div class="tally__label">// per drawing, on the takeoff app</div>
+        </div>
+        <div class="tally__item">
+          <div class="tally__value">$0</div>
+          <div class="tally__label">// api markup. ever.</div>
+        </div>
+        <div class="tally__item">
+          <div class="tally__value">15<span style="font-family:var(--crux-font-mono);font-size:22px;color:#FF4A3D;margin-left:8px">min</span></div>
+          <div class="tally__label">// discovery call · no pitch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top: 0">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__label">// next step</div>
+        </div>
+        <span class="section__index">005 / 005</span>
+      </div>
+      <div class="cta-banner">
+        <div>
+          <h2 class="cta-banner__title">
+            Tell me what eats <br/>your week. <em>I'll listen.</em>
+          </h2>
+          <p style="margin-top: 20px; max-width: 540px">
+            15 minutes, on Google Meet. Three questions, then I listen.
+            If there's a crux worth solving, you'll know by the end of the call.
+          </p>
+          <div class="form-row" style="max-width: 540px; gap: 12px; flex-wrap: wrap">
+            <a class="btn btn--primary"
+               href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0aJU0hI-znQwTHeI-ugFVcAHBfIYwQRwBELqQd3jPVaCGKc0ezzjfnpuR6CPv8TwdWD_nLY_ZF"
+               target="_blank" rel="noopener">
+              Book the call <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--secondary" href="mailto:dylan@cruxconsulting.ai">
+              Or email me
+            </a>
+          </div>
+        </div>
+        <div class="cta-banner__aside">
+          <svg width="140" height="140" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <line x1="0" y1="70" x2="140" y2="70" stroke="#0A0A0A" stroke-width="0.5"/>
+            <line x1="70" y1="0" x2="70" y2="140" stroke="#0A0A0A" stroke-width="0.5"/>
+            <circle cx="70" cy="70" r="45" stroke="#FF4A3D" stroke-width="1" fill="none"/>
+            <circle cx="70" cy="70" r="20" stroke="#0A0A0A" stroke-width="0.5" fill="none"/>
+            <circle cx="70" cy="70" r="4" fill="#FF4A3D"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <line x1="4" y1="20" x2="36" y2="20" stroke="#FAFAF8" stroke-width="0.5"/>
+            <line x1="20" y1="4" x2="20" y2="36" stroke="#FAFAF8" stroke-width="0.5"/>
+            <circle cx="20" cy="20" r="9" stroke="#FF4A3D" stroke-width="1" fill="none"/>
+            <circle cx="20" cy="20" r="2.5" fill="#FF4A3D"/>
+          </svg>
+          <span class="site-logo__wordmark" style="color:var(--crux-bone)">CRUX</span>
+        </div>
+        <div class="site-footer__tag">// get to the point.</div>
+        <p style="margin-top: 20px; color:var(--crux-bone-60); font-size: 13px; max-width: 320px">
+          AI automation for civil engineering firms and operators
+          who'd rather ship than read another whitepaper.
+        </p>
+      </div>
+      <div class="site-footer__col">
+        <h5>// services</h5>
+        <a href="#services">AI Quick Start</a>
+        <a href="#services">Workflow Foundations</a>
+        <a href="#services">Built &amp; Operated</a>
+      </div>
+      <div class="site-footer__col">
+        <h5>// work</h5>
+        <a href="#work">Concrete Takeoff</a>
+        <a href="pe-exam-prep.html" target="_blank">PE Exam Prep Dashboard</a>
+        <a href="#reviews">Client reviews</a>
+        <a href="#founder">About the founder</a>
+      </div>
+      <div class="site-footer__col">
+        <h5>// contact</h5>
+        <a href="mailto:dylan@cruxconsulting.ai">dylan@cruxconsulting.ai</a>
+        <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0aJU0hI-znQwTHeI-ugFVcAHBfIYwQRwBELqQd3jPVaCGKc0ezzjfnpuR6CPv8TwdWD_nLY_ZF"
+           target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 crux ai llc · all rights reserved</span>
+      <span>florida, united states · est. 2026</span>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
