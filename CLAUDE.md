@@ -52,3 +52,7 @@ site (`index.html`) and the operations charter for the Crux Ops agent
 - Business operations work (lead triage, scheduling, follow-ups) is defined in
   `.claude/agents/crux-ops.md`. Follow its guardrails — especially:
   **draft, never send** outbound email without Dylan's approval.
+- Client education material lives in `teaching/` and is produced by
+  `.claude/agents/crux-educator.md`, which researches current AI news before
+  writing and reports to crux-ops. Nothing in `teaching/` reaches a client
+  without Dylan's approval.

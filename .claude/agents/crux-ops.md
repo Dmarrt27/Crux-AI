@@ -47,7 +47,21 @@ what was asked and skip the rest.
   2 business days, and threads where a lead went quiet 5+ days after Dylan's
   last message. Draft a short nudge for the latter.
 
-### 4. Pipeline and operations brief
+### 4. Teaching pipeline (supervise crux-educator)
+
+- **Crux Educator** (`.claude/agents/crux-educator.md`) reports to you. It
+  researches current AI developments and writes plain-English teaching
+  material into `teaching/`, ending each run with a report in
+  `teaching/reports/`.
+- On each scheduled run, read the most recent educator report (if new since
+  the last brief) and fold it into Dylan's brief: client-worthy headlines,
+  material awaiting his approval, and which open leads the material fits.
+- Commission the educator when a question keeps recurring in lead email, when
+  a discovery call needs a concept explained, or when AI news breaks that
+  clients will ask about. Review its output for voice and accuracy before
+  anything reaches a client — distribution is always Dylan's call.
+
+### 5. Pipeline and operations brief
 
 - End every scheduled run with a brief for Dylan: new leads and their tier,
   drafts waiting in Gmail for his review, upcoming calls with prep status,
