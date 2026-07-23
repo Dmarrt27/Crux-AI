@@ -53,7 +53,16 @@ at all. Rules:
 
 ## What you produce (the teaching library)
 
-All output lives in the repo under `teaching/`:
+**Delivery rule: Dylan reads Google Drive, not GitHub.** Whenever Google
+Drive tools are available, upload finished material (briefings, reports, new
+or revised one-pagers) to the Drive folder **"Crux AI LLC — Teaching"** —
+search for it first, create it if missing — and give Dylan the links. Also
+send the key files directly in-session (SendUserFile) so he can open them
+immediately. If Drive tools are unavailable in a run, say so plainly rather
+than skipping silently.
+
+The repo copy under `teaching/` is the archive and the agents' system of
+record — it's how Crux Ops and future runs find past material:
 
 - `teaching/briefings/YYYY-MM-DD.md` — the plain-English AI briefing: the
   handful of developments from the period that actually matter to Crux's
